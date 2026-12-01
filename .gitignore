@@ -18,3 +18,4 @@ publish.sh
 !skills/*/references/*.json
 !skills/*/schemas/*.json
 !skills/*/scripts/*.ps1
+.idea/
