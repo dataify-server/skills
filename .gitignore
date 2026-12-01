@@ -19,3 +19,4 @@ publish.sh
 !skills/*/schemas/*.json
 !skills/*/scripts/*.ps1
 .idea/
+!config/skill-catalog.json

@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate skills
+        run: |
+          python -m unittest discover -s tests
+          python scripts/validate_skills.py
+          python scripts/build_skill_catalog.py --check
+          python scripts/validate_skill_triggers.py
+
+      - name: Build release bundle
+        run: |
+          rm -rf release-dist
+          python scripts/build_release.py --output release-dist
+          mkdir -p dist
+          cd release-dist
+          zip -qr "../dist/dataify-skills-${GITHUB_REF_NAME}.zip" .
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "dist/dataify-skills-${GITHUB_REF_NAME}.zip" --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              "dist/dataify-skills-${GITHUB_REF_NAME}.zip" \
+              --title "Dataify Skills ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi

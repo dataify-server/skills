@@ -147,6 +147,17 @@ Before submitting:
 - **Add Chinese docs** — Create `SKILL.zh-CN.md` alongside the existing `SKILL.md`
 - **Improve descriptions** — Make skill descriptions clearer and more specific
 
+## Generated Documentation
+
+After adding or renaming a skill, or changing a skill description, regenerate the public index:
+
+```bash
+python3 scripts/build_skill_catalog.py
+python3 scripts/build_skill_catalog.py --check
+```
+
+Commit both `config/skill-catalog.json` and `docs/skill-index.md` with the skill change.
+
 ## Commit Convention
 
 Use clear, descriptive commit messages:

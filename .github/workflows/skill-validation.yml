@@ -15,4 +15,5 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python scripts/validate_skills.py
       - run: python scripts/validate_skill_triggers.py
+      - run: python scripts/build_skill_catalog.py --check
       - run: python scripts/build_release.py --output release-validation

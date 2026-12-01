@@ -1,82 +1,145 @@
-# Dataify Skills for Claude Code
+# Dataify Skills for AI Agents
 
-**Unlock the web with AI-powered scraping, search, and structured data extraction**
+**Give Claude Code, Codex, Cursor, and other AI agents reliable web search, scraping, monitoring, and structured data extraction.**
+
+[English](README.md) | [简体中文](README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-89-brightgreen.svg)](#skill-catalog)
-[![Datasets](https://img.shields.io/badge/Datasets-25+-orange.svg)](#data-sources)
+[![Skills](https://img.shields.io/badge/Skills-89-brightgreen.svg)](docs/skill-index.md)
+[![Providers](https://img.shields.io/badge/Providers-25+-orange.svg)](#whats-inside)
 [![MCP Tools](https://img.shields.io/badge/MCP_Tools-25+-purple.svg)](#mcp-server)
-[![Platforms](https://img.shields.io/badge/Platforms-25+-red.svg)](#skill-catalog)
+[![Release](https://img.shields.io/github/v/release/dataify-server/skills?display_name=tag&sort=semver)](https://github.com/dataify-server/skills/releases)
+[![Skill validation](https://github.com/dataify-server/skills/actions/workflows/skill-validation.yml/badge.svg)](https://github.com/dataify-server/skills/actions/workflows/skill-validation.yml)
 
-[Quick Start](#quick-start) | [Skills](#skill-catalog) | [Agent Onboarding](#agent-onboarding) | [MCP Server](#mcp-server) | [Data Sources](#data-sources) | [Business Intelligence](#business-intelligence) | [Best Practices](#best-practices) | [Settings](#settings) | [Examples](#examples)
+[Quick Start](#quick-start) | [Use Cases](#use-cases) | [Skill Index](docs/skill-index.md) | [MCP Server](#mcp-server) | [Agent Onboarding](#agent-onboarding) | [Documentation](#documentation)
 
-## Overview
+## What This Is
 
-This plugin integrates [Dataify](https://dashboard.dataify.com?utm_source=github)'s powerful web infrastructure directly into Claude Code, enabling AI agents to:
+Dataify Skills is a collection of **89 agent-ready skills** that connect AI agents to the web:
 
-- **Scrape any webpage as clean Markdown** — bypassing bot detection, CAPTCHAs, and JavaScript rendering
-- **Search Google, Bing, Yandex, DuckDuckGo** with structured JSON results — titles, links, and descriptions ready for processing
-- **Extract structured data from 25+ websites** — including Amazon, LinkedIn, Instagram, TikTok, YouTube, Twitter/X, and more
-- **Orchestrate 25+ MCP tools** via Dataify's MCP Server — search, scrape, extract structured data from any MCP-compatible AI agent
-- **Collect e-commerce intelligence** — product data, pricing, reviews, and seller information from Amazon, eBay, Walmart
-- **Perform competitive intelligence** — real-time competitor analysis, price monitoring, review mining, and market landscape mapping
-- **Download media files** — YouTube video and audio downloads with transcript extraction
+- Search Google, Bing, Yandex, DuckDuckGo, news, shopping, and scholarly sources.
+- Extract clean Markdown, HTML, or links from public pages.
+- Scrape structured data from Amazon, LinkedIn, Instagram, TikTok, YouTube, X, Reddit, and more.
+- Monitor pages, brands, prices, reviews, and competitors over time.
+- Orchestrate the same capabilities through Dataify's MCP server.
 
-Built on Dataify's [Web Unlocker](https://doc.dataify.com/web-unlocker?utm_source=github), [SERP API](https://doc.dataify.com/serp-api?utm_source=github), and [Web Data API](https://doc.dataify.com/web-data-api?utm_source=github), handling complex web access so your AI agents can focus on what matters.
+It works as a skill bundle for Claude Code, Codex, Cursor, and other MCP-compatible agents.
+
+## Use Cases
+
+### 1. Research a market or competitor
+
+```text
+Compare Notion and Coda pricing, reviews, and recent positioning.
+Create a cited battlecard with the strongest evidence and open questions.
+```
+
+The agent routes to `dataify-router`, gathers search and page evidence, then uses `dataify-competitive-intelligence` to produce the brief.
+
+### 2. Collect structured data
+
+```text
+Collect Amazon product details for these ASINs and return a normalized JSON table.
+```
+
+Use `scraper-amazon-product` for structured collection and `dataify-task-operations` for asynchronous task monitoring.
+
+### 3. Monitor changes over time
+
+```text
+Watch this pricing page daily and tell me when the public offer changes.
+```
+
+Use `dataify-web-monitor-create` to create the monitor and `dataify-web-monitor-records` to inspect change history.
 
 ## Quick Start
 
-Python 3.11 or newer is required for the workflow scripts.
-
-Maintainers: publish self-contained folders built with
-`python3 scripts/build_release.py --output /tmp/dataify-release-NEW`, rather than
-publishing source folders that import shared runtimes. Use a fresh output path
-for every build and validate the resulting folders independently.
-
-### 1. Install
+### macOS / Linux
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dataify-server/skills/main/install.sh | bash
 ```
 
-The installer will clone the repo, prompt for your API token, and configure your shell environment.
+The installer clones the repository, sets `DATAIFY_SKILLS_DIR`, and optionally stores your API token.
 
-Detailed setup and AI Web usage guide: [English](INSTALL.md) | [简体中文](INSTALL.zh-CN.md)
+### Windows PowerShell
 
-### 2. Set Your API Token
+```powershell
+$SkillRoot = Join-Path $HOME ".dataify\skills"
+git clone https://github.com/dataify-server/skills.git $SkillRoot
+$env:DATAIFY_SKILLS_DIR = $SkillRoot
+```
+
+For repeated installs, keep `DATAIFY_SKILLS_DIR` set to the stable install location and update the clone with `git -C $SkillRoot pull --ff-only`.
+
+### Set Your API Token
+
+Create or copy a token from the [Dataify Dashboard](https://dashboard.dataify.com/login?utm_source=github&utm_medium=readme&utm_campaign=skills).
 
 ```bash
 export DATAIFY_API_TOKEN="your-api-token"
+export AI_WEB_API_BASE_URL="https://aiwebapi.dataify.com"  # optional; this is the default
 ```
 
-Get your API token at [Dataify Dashboard](https://dashboard.dataify.com?utm_source=github). New accounts receive **50 free credits** after registration.
+```powershell
+$env:DATAIFY_API_TOKEN = "your-api-token"
+$env:AI_WEB_API_BASE_URL = "https://aiwebapi.dataify.com"  # optional; this is the default
+```
 
-The signup offer is generated from `config/product-messaging.json`. After changing the offer, synchronize and verify all public copy:
+New accounts receive **50 free credits**, enough for about **6,000 trial results**, valid for **7 days**. Only successful requests are billed.
+
+### Verify Without Spending Credits
 
 ```bash
-python3 scripts/sync_product_messaging.py
-python3 scripts/sync_product_messaging.py --check
-python3 scripts/sync_skill_triggers.py
-python3 scripts/sync_skill_triggers.py --check
-python3 scripts/validate_skill_triggers.py
-python3 scripts/sync_parameter_interaction.py
-python3 scripts/sync_parameter_interaction.py --check
+python3 "$DATAIFY_SKILLS_DIR/skills/ai-web-search/scripts/search.py" \
+  news --query "OpenAI" --max-results 1 --dry-run
 ```
 
-### 3. Try It
+If the dry run prints a request payload with `Bearer <redacted>`, the skill is installed and can see your token.
 
-```bash
-# Search Google
-python3 skills/serp-google-search/scripts/google_search.py \
-  --params-json '{"q":"AI news"}'
+## Works With
 
-# Unlock any web page
-python3 skills/dataify-web-unlocker/scripts/invoke-dataify-web-unlocker.py \
-  --url "https://example.com"
+| Client | Skill files | MCP server | Notes |
+|---|---:|---:|---|
+| Claude Code | Yes | Yes | Use `DATAIFY_SKILLS_DIR` or register the three AI Web skills. |
+| Codex | Yes | Yes | Install at a stable path and restart the agent. |
+| Cursor | Yes | Yes | Use the MCP setup script or configure the endpoint manually. |
+| Windsurf | Yes | Yes | Use the MCP setup script or configure the endpoint manually. |
+| Other MCP clients | Yes | Yes | Point the client at the Dataify MCP endpoint. |
 
-# Collect Amazon products
-python3 skills/scraper-amazon-product/scripts/submit_amazon_product.py --help
-```
+## Popular Starting Points
+
+| Need | Start with |
+|---|---|
+| Route a broad data-collection request | [`dataify-router`](skills/dataify-router/SKILL.md) |
+| Search web, news, shopping, or scholar | [`ai-web-search`](skills/ai-web-search/SKILL.md) |
+| Extract a known page | [`ai-web-extract`](skills/ai-web-extract/SKILL.md) |
+| Collect Amazon product data | [`scraper-amazon-product`](skills/scraper-amazon-product/SKILL.md) |
+| Build a competitor battlecard | [`dataify-competitive-intelligence`](skills/dataify-competitive-intelligence/SKILL.md) |
+| Create a recurring web monitor | [`dataify-web-monitor-create`](skills/dataify-web-monitor-create/SKILL.md) |
+
+See the full generated catalog: **[Skill Index](docs/skill-index.md)**.
+
+## What's Inside
+
+| Area | Skills | Examples |
+|---|---:|---|
+| AI Web | 3 | Search, extract, map |
+| Business Intelligence | 7 | Competitive, price, review, lead, brand, SEO, live research |
+| Web Monitoring | 7 | Create, list, update, pause, enable, delete, records |
+| Dataify Workflows | 9 | Routing, task operations, MCP, onboarding, best practices |
+| Platform Scrapers | 38 | Amazon, LinkedIn, Instagram, TikTok, YouTube, X, Reddit, eBay, Walmart |
+| SERP | 25 | Google, Bing, Yandex, DuckDuckGo and vertical search |
+
+## Documentation
+
+- [Skill Index](docs/skill-index.md) — every skill, grouped by category
+- [Install Guide](INSTALL.md) | [安装指南](INSTALL.zh-CN.md)
+- [MCP Server](#mcp-server) — endpoint, presets, and manual configuration
+- [API Documentation](https://doc.dataify.com?utm_source=github&utm_medium=readme&utm_campaign=skills) — full Dataify reference
+- [Growth Metrics](docs/growth-metrics.md) — how maintainers track discovery, installation, and activation
+
+If this project saves you time, consider starring the repository so more agents and builders can find it.
 
 ## Agent Onboarding
 
@@ -350,202 +413,17 @@ Agent workflow:
 
 ## Skill Catalog
 
-### Skills Overview (89)
+The complete catalog is generated from each `SKILL.md` and grouped by category:
 
-| Category | Count | Description |
-|----------|-------|-------------|
-| [Web Unlocker](#web-unlocker) | 1 | Bypass bot detection, scrape any webpage |
-| [AI Web Skills](#ai-web-skills) | 3 | Aggregate search, site mapping, and page extraction |
-| [Web Monitor Skills](#web-monitor-skills) | 7 | Create, manage, and query scheduled webpage monitors |
-| [SERP Skills](#serp-skills) | 25 | Search engine results (Google 17 + Bing 6 + DuckDuckGo + Yandex) |
-| [Scraper Skills](#scraper-skills-38) | 38 | Structured data extraction from 20+ platforms |
-| [Business Workflows](#business-intelligence) | 5 | Competitive, price, review, lead, and brand decision workflows |
-| [Agent and Developer Workflows](#agent-and-developer-workflows) | 6 | Onboarding, MCP, research, SEO, scraper design, and API guidance |
-| Operations and routing | 4 | Capability routing and asynchronous task status/result handling |
+- **[Full Skill Index](docs/skill-index.md)** — all 89 skills with descriptions and documentation links
+- **[Machine-readable catalog](config/skill-catalog.json)** — metadata for tooling and routing
 
-### Web Unlocker
+The index is regenerated with:
 
-| Skill | Description |
-|-------|-------------|
-| [dataify-web-unlocker](skills/dataify-web-unlocker/) | Fetch any web page as clean content, bypassing bot detection, CAPTCHAs, and JavaScript rendering |
-
-### AI Web Skills
-
-| Skill | Description |
-|-------|-------------|
-| [ai-web-search](skills/ai-web-search/) | Aggregate web, news, shopping, or scholar search with optional content extraction |
-| [ai-web-map](skills/ai-web-map/) | Discover page URLs from a public website |
-| [ai-web-extract](skills/ai-web-extract/) | Extract Markdown, HTML, clean HTML, or links from a public page |
-
-### Web Monitor Skills
-
-Scheduled webpage monitoring with baseline snapshots, change detection, lifecycle control, and execution history.
-
-| Skill | Description |
-|-------|-------------|
-| [dataify-web-monitor-create](skills/dataify-web-monitor-create/) | Create a monitor task and establish its baseline |
-| [dataify-web-monitor-update](skills/dataify-web-monitor-update/) | Edit schedule, selector, webhook, diff, retention, or masking settings |
-| [dataify-web-monitor-list](skills/dataify-web-monitor-list/) | List and filter monitor tasks |
-| [dataify-web-monitor-records](skills/dataify-web-monitor-records/) | Query monitor execution records and change history |
-| [dataify-web-monitor-pause](skills/dataify-web-monitor-pause/) | Pause a monitor without deleting it |
-| [dataify-web-monitor-enable](skills/dataify-web-monitor-enable/) | Resume a paused or failed monitor |
-| [dataify-web-monitor-delete](skills/dataify-web-monitor-delete/) | Soft-delete a monitor while retaining history |
-
-### SERP Skills
-
-Structured search engine results across 25 verticals.
-
-#### Google (17)
-
-| Skill | Description |
-|-------|-------------|
-| [serp-google-search](skills/serp-google-search/) | Google web search results |
-| [serp-google-ai-mode](skills/serp-google-ai-mode/) | Google AI Mode search results |
-| [serp-google-images](skills/serp-google-images/) | Google Images search |
-| [serp-google-videos](skills/serp-google-videos/) | Google Videos search |
-| [serp-google-news](skills/serp-google-news/) | Google News search |
-| [serp-google-maps](skills/serp-google-maps/) | Google Maps search |
-| [serp-google-shopping](skills/serp-google-shopping/) | Google Shopping search and price comparison |
-| [serp-google-scholar](skills/serp-google-scholar/) | Google Scholar academic paper search |
-| [serp-google-finance](skills/serp-google-finance/) | Google Finance financial data |
-| [serp-google-flights](skills/serp-google-flights/) | Google Flights price and itinerary search |
-| [serp-google-hotels](skills/serp-google-hotels/) | Google Hotels price and availability search |
-| [serp-google-jobs](skills/serp-google-jobs/) | Google Jobs search |
-| [serp-google-lens](skills/serp-google-lens/) | Google Lens image search |
-| [serp-google-local](skills/serp-google-local/) | Google Local / nearby place search |
-| [serp-google-patents](skills/serp-google-patents/) | Google Patents search |
-| [serp-google-play](skills/serp-google-play/) | Google Play app store search |
-| [serp-google-trends](skills/serp-google-trends/) | Google Trends data |
-
-#### Bing (6)
-
-| Skill | Description |
-|-------|-------------|
-| [serp-bing-search](skills/serp-bing-search/) | Bing web search |
-| [serp-bing-images](skills/serp-bing-images/) | Bing image search |
-| [serp-bing-videos](skills/serp-bing-videos/) | Bing video search |
-| [serp-bing-news](skills/serp-bing-news/) | Bing news search |
-| [serp-bing-shopping](skills/serp-bing-shopping/) | Bing shopping and product search |
-| [serp-bing-maps](skills/serp-bing-maps/) | Bing Maps location search |
-
-#### Others (2)
-
-| Skill | Description |
-|-------|-------------|
-| [serp-duckduckgo-search](skills/serp-duckduckgo-search/) | DuckDuckGo web search |
-| [serp-yandex-search](skills/serp-yandex-search/) | Yandex web search |
-
-### Scraper Skills (38)
-
-Structured data extraction from 20+ platforms with automatic task monitoring and final-result retrieval by default.
-
-#### Amazon (5)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-amazon-product](skills/scraper-amazon-product/) | Collect Amazon products by ASIN, URL, keyword, category, or Best Sellers |
-| [scraper-amazon-comment](skills/scraper-amazon-comment/) | Collect Amazon product reviews |
-| [scraper-amazon-global-product](skills/scraper-amazon-global-product/) | Collect Amazon global product information |
-| [scraper-amazon-product-list](skills/scraper-amazon-product-list/) | Collect Amazon product listings |
-| [scraper-amazon-seller](skills/scraper-amazon-seller/) | Collect Amazon seller information |
-
-#### YouTube (7)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-youtube-video-post](skills/scraper-youtube-video-post/) | Collect YouTube videos by URL, keyword, hashtag, or Explore |
-| [scraper-youtube-product-by-id](skills/scraper-youtube-product-by-id/) | Collect YouTube video basic information by video ID |
-| [scraper-youtube-comment-by-id](skills/scraper-youtube-comment-by-id/) | Collect YouTube comments by video ID |
-| [scraper-youtube-profiles](skills/scraper-youtube-profiles/) | Collect YouTube channel profiles by URL or keyword |
-| [scraper-youtube-transcript-by-id](skills/scraper-youtube-transcript-by-id/) | Extract YouTube video subtitles/transcripts by video ID |
-| [scraper-youtube-video-by-url](skills/scraper-youtube-video-by-url/) | Download YouTube video files by URL |
-| [scraper-youtube-audio-by-url](skills/scraper-youtube-audio-by-url/) | Download YouTube audio files by URL |
-
-#### Facebook (4)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-facebook-post-by-url](skills/scraper-facebook-post-by-url/) | Collect Facebook posts by URL |
-| [scraper-facebook-comment-by-url](skills/scraper-facebook-comment-by-url/) | Collect Facebook post comments by URL |
-| [scraper-facebook-profile-by-url](skills/scraper-facebook-profile-by-url/) | Collect Facebook profiles by URL |
-| [scraper-facebook-events](skills/scraper-facebook-events/) | Collect Facebook events |
-
-#### Instagram (3)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-instagram-profiles](skills/scraper-instagram-profiles/) | Collect Instagram profiles by URL or keyword |
-| [scraper-instagram-comment-by-posturl](skills/scraper-instagram-comment-by-posturl/) | Collect Instagram post comments by URL |
-| [scraper-instagram-reels](skills/scraper-instagram-reels/) | Collect Instagram Reels information |
-
-#### Google Maps & Shopping (3)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-google-map-details](skills/scraper-google-map-details/) | Collect Google Maps place details |
-| [scraper-google-maps-reviews](skills/scraper-google-maps-reviews/) | Collect Google Maps reviews |
-| [scraper-google-shopping-keywords](skills/scraper-google-shopping-keywords/) | Collect Google Shopping products by keyword |
-
-#### Reddit (2)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-reddit-posts](skills/scraper-reddit-posts/) | Collect Reddit posts by URL, keyword, or subreddit |
-| [scraper-reddit-comment-by-url](skills/scraper-reddit-comment-by-url/) | Collect Reddit post comments by URL |
-
-#### Indeed (2)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-indeed-job-listings](skills/scraper-indeed-job-listings/) | Collect Indeed job listings |
-| [scraper-indeed-companies-info](skills/scraper-indeed-companies-info/) | Collect Indeed company information |
-
-#### E-commerce (2)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-ebay-products](skills/scraper-ebay-products/) | Collect eBay product information |
-| [scraper-walmart-products](skills/scraper-walmart-products/) | Collect Walmart product information |
-
-#### Travel (1)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-booking-hotellist](skills/scraper-booking-hotellist/) | Collect Booking.com hotel information |
-
-#### Business & Jobs (3)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-crunchbase-company-by-url](skills/scraper-crunchbase-company-by-url/) | Scrape Crunchbase company profiles by URL |
-| [scraper-glassdoor-company-by-url](skills/scraper-glassdoor-company-by-url/) | Scrape Glassdoor company profiles by URL |
-| [scraper-linkedin-company-information-by-url](skills/scraper-linkedin-company-information-by-url/) | Scrape LinkedIn company information by URL |
-
-#### Social Media (2)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-tiktok-comment-by-url](skills/scraper-tiktok-comment-by-url/) | Scrape TikTok comments by URL |
-| [scraper-twitter-profile-by-profileurl](skills/scraper-twitter-profile-by-profileurl/) | Scrape X (Twitter) profiles by URL |
-
-#### Developer & Apps (2)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-github-repository-by-repo-url](skills/scraper-github-repository-by-repo-url/) | Scrape GitHub repository information by URL |
-| [scraper-google-play-store-reviews-by-url](skills/scraper-google-play-store-reviews-by-url/) | Scrape Google Play Store reviews by URL |
-
-#### Real Estate (1)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-airbnb-product-by-searchurl](skills/scraper-airbnb-product-by-searchurl/) | Scrape Airbnb property listings by search URL |
-
-#### AI Answers (1)
-
-| Skill | Description |
-|-------|-------------|
-| [scraper-chatgpt-answer](skills/scraper-chatgpt-answer/) | Collect ChatGPT answers by page URL or search term |
+```bash
+python3 scripts/build_skill_catalog.py
+python3 scripts/build_skill_catalog.py --check
+```
 
 ## Best Practices
 
