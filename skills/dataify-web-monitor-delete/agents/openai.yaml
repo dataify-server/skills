@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dataify Web Monitor Delete"
+  short_description: "Soft-delete a webpage monitor task."
+  default_prompt: "Use $dataify-web-monitor-delete to handle the requested Dataify webpage monitoring operation."
+
+policy:
+  allow_implicit_invocation: true

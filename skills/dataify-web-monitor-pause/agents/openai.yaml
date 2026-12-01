@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dataify Web Monitor Pause"
+  short_description: "Pause a webpage monitor task."
+  default_prompt: "Use $dataify-web-monitor-pause to handle the requested Dataify webpage monitoring operation."
+
+policy:
+  allow_implicit_invocation: true

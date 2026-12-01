@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dataify Web Monitor List"
+  short_description: "List and filter webpage monitor tasks."
+  default_prompt: "Use $dataify-web-monitor-list to handle the requested Dataify webpage monitoring operation."
+
+policy:
+  allow_implicit_invocation: true

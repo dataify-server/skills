@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dataify Web Monitor Update"
+  short_description: "Edit an existing webpage monitor task."
+  default_prompt: "Use $dataify-web-monitor-update to handle the requested Dataify webpage monitoring operation."
+
+policy:
+  allow_implicit_invocation: true

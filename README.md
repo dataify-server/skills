@@ -3,7 +3,7 @@
 **Unlock the web with AI-powered scraping, search, and structured data extraction**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-82-brightgreen.svg)](#skill-catalog)
+[![Skills](https://img.shields.io/badge/Skills-89-brightgreen.svg)](#skill-catalog)
 [![Datasets](https://img.shields.io/badge/Datasets-25+-orange.svg)](#data-sources)
 [![MCP Tools](https://img.shields.io/badge/MCP_Tools-25+-purple.svg)](#mcp-server)
 [![Platforms](https://img.shields.io/badge/Platforms-25+-red.svg)](#skill-catalog)
@@ -350,11 +350,13 @@ Agent workflow:
 
 ## Skill Catalog
 
-### Skills Overview (82)
+### Skills Overview (89)
 
 | Category | Count | Description |
 |----------|-------|-------------|
 | [Web Unlocker](#web-unlocker) | 1 | Bypass bot detection, scrape any webpage |
+| [AI Web Skills](#ai-web-skills) | 3 | Aggregate search, site mapping, and page extraction |
+| [Web Monitor Skills](#web-monitor-skills) | 7 | Create, manage, and query scheduled webpage monitors |
 | [SERP Skills](#serp-skills) | 25 | Search engine results (Google 17 + Bing 6 + DuckDuckGo + Yandex) |
 | [Scraper Skills](#scraper-skills-38) | 38 | Structured data extraction from 20+ platforms |
 | [Business Workflows](#business-intelligence) | 5 | Competitive, price, review, lead, and brand decision workflows |
@@ -366,6 +368,28 @@ Agent workflow:
 | Skill | Description |
 |-------|-------------|
 | [dataify-web-unlocker](skills/dataify-web-unlocker/) | Fetch any web page as clean content, bypassing bot detection, CAPTCHAs, and JavaScript rendering |
+
+### AI Web Skills
+
+| Skill | Description |
+|-------|-------------|
+| [ai-web-search](skills/ai-web-search/) | Aggregate web, news, shopping, or scholar search with optional content extraction |
+| [ai-web-map](skills/ai-web-map/) | Discover page URLs from a public website |
+| [ai-web-extract](skills/ai-web-extract/) | Extract Markdown, HTML, clean HTML, or links from a public page |
+
+### Web Monitor Skills
+
+Scheduled webpage monitoring with baseline snapshots, change detection, lifecycle control, and execution history.
+
+| Skill | Description |
+|-------|-------------|
+| [dataify-web-monitor-create](skills/dataify-web-monitor-create/) | Create a monitor task and establish its baseline |
+| [dataify-web-monitor-update](skills/dataify-web-monitor-update/) | Edit schedule, selector, webhook, diff, retention, or masking settings |
+| [dataify-web-monitor-list](skills/dataify-web-monitor-list/) | List and filter monitor tasks |
+| [dataify-web-monitor-records](skills/dataify-web-monitor-records/) | Query monitor execution records and change history |
+| [dataify-web-monitor-pause](skills/dataify-web-monitor-pause/) | Pause a monitor without deleting it |
+| [dataify-web-monitor-enable](skills/dataify-web-monitor-enable/) | Resume a paused or failed monitor |
+| [dataify-web-monitor-delete](skills/dataify-web-monitor-delete/) | Soft-delete a monitor while retaining history |
 
 ### SERP Skills
 

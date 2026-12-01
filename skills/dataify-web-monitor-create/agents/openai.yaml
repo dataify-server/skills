@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dataify Web Monitor Create"
+  short_description: "Create a scheduled webpage monitor and baseline."
+  default_prompt: "Use $dataify-web-monitor-create to handle the requested Dataify webpage monitoring operation."
+
+policy:
+  allow_implicit_invocation: true

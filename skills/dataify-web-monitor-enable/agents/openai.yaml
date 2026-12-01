@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dataify Web Monitor Enable"
+  short_description: "Resume a paused or failed webpage monitor task."
+  default_prompt: "Use $dataify-web-monitor-enable to handle the requested Dataify webpage monitoring operation."
+
+policy:
+  allow_implicit_invocation: true
