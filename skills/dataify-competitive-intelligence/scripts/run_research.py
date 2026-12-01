@@ -384,6 +384,7 @@ def write_report(state_path: Path, state: dict[str, Any]) -> Path:
 
 
 def execute(state_path: Path, state: dict[str, Any], args: argparse.Namespace) -> int:
+    _configure_utf8_output()
     evidence_dir = state_path.parent / "evidence"
     evidence_dir.mkdir(parents=True, exist_ok=True)
     concurrency = max(1, min(int(args.concurrency), 8))
@@ -440,6 +441,7 @@ def execute(state_path: Path, state: dict[str, Any], args: argparse.Namespace) -
 
 
 def main() -> int:
+    _configure_utf8_output()
     args = parser().parse_args()
     try:
         state_path, state = load_or_plan(args)
